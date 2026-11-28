@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Compos par poste · Grande Mêlée</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{
+  --bg:#EDF1EA; --surface:#FFFFFF; --ink:#14241B; --muted:#566559; --line:#CFD8CA;
+  --grass:#2B6A45; --on-grass:#FFFFFF; --flag:#F0B400; --on-flag:#2A2000; --danger:#A32A1B;
+  --display:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+  --body:"Barlow",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0F1A14; --surface:#16241C; --ink:#E6EEE4; --muted:#94A597; --line:#27382D;
+    --grass:#5FB37F; --on-grass:#07140D; --flag:#F3C13A; --on-flag:#2A2000; --danger:#F08A7A;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0F1A14; --surface:#16241C; --ink:#E6EEE4; --muted:#94A597; --line:#27382D;
+  --grass:#5FB37F; --on-grass:#07140D; --flag:#F3C13A; --on-flag:#2A2000; --danger:#F08A7A;
+}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:400 16px/1.45 var(--body)}
+main{max-width:640px;margin:0 auto;padding:20px 16px 48px}
+h1{font:700 34px/1 var(--display);margin:0 0 4px;letter-spacing:.2px}
+.sub{color:var(--muted);margin:0 0 6px}
+.updated{color:var(--muted);font-size:14px;margin:0 0 16px}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--flag);outline-offset:2px}
+
+details.add{background:var(--surface);border:1px solid var(--line);border-radius:10px;margin-bottom:14px}
+details.add summary{cursor:pointer;padding:12px 14px;font-weight:600;list-style:none}
+details.add summary::-webkit-details-marker{display:none}
+details.add summary::after{content:"+";float:right;font:700 22px/1 var(--display);color:var(--grass)}
+details.add[open] summary::after{content:"–"}
+.add-body{padding:0 14px 14px}
+textarea{width:100%;min-height:150px;resize:vertical;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-size:15px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}
+.btn{border:1px solid var(--line);background:var(--surface);padding:9px 14px;border-radius:8px;cursor:pointer;font-weight:600}
+.btn.primary{background:var(--grass);color:var(--on-grass);border-color:var(--grass)}
+.btn.ghost{color:var(--muted)}
+.btn[disabled]{opacity:.55;cursor:default}
+.field{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);margin-top:10px}
+.msg{margin:10px 0 0;font-size:14px;color:var(--muted)}
+.msg.err{color:var(--danger)}
+.out{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:14px}
+.out textarea{min-height:120px;margin-top:8px;font:13px/1.35 ui-monospace,Menlo,Consolas,monospace}
+.pubbar{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--flag);color:var(--on-flag);border-radius:10px;padding:10px 12px;margin-bottom:14px;font-weight:600}
+.pubbar .btn{background:var(--on-flag);color:var(--flag);border-color:var(--on-flag)}
+
+.loaded{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.loaded button{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:4px 10px;font-size:14px;cursor:pointer}
+.loaded button span{color:var(--muted);margin-left:6px}
+
+.filters{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding:8px 0 10px;border-bottom:1px solid var(--line);margin-bottom:6px}
+.filters input[type=search]{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px;-webkit-overflow-scrolling:touch}
+.chip{flex:0 0 auto;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 12px;font-size:14px;cursor:pointer;white-space:nowrap}
+.chip[aria-pressed="true"]{background:var(--grass);color:var(--on-grass);border-color:var(--grass)}
+.toggles{display:flex;gap:14px;padding-top:8px;font-size:14px;flex-wrap:wrap}
+.toggles label{display:flex;gap:6px;align-items:center;cursor:pointer}
+
+section.pos{margin-top:22px}
+section.pos h2{display:flex;align-items:baseline;justify-content:space-between;font:700 24px/1 var(--display);margin:0 0 8px;padding-bottom:6px;border-bottom:2px solid var(--grass)}
+section.pos.rem h2{border-bottom-color:var(--flag)}
+section.pos h2 small{font:500 14px var(--body);color:var(--muted)}
+h3.club{font:700 18px/1 var(--display);margin:14px 0 6px;color:var(--muted);letter-spacing:.3px}
+ul{list-style:none;margin:0;padding:0}
+li.p{display:grid;grid-template-columns:48px 1fr auto;gap:10px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin-bottom:6px}
+.num{font:700 34px/1 var(--display);text-align:center;color:var(--grass)}
+li.p.sub .num{color:var(--muted)}
+.name{font-weight:600}
+.meta{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:2px;font-size:13px;color:var(--muted)}
+.dot{width:9px;height:9px;border-radius:50%;display:inline-block}
+.tag{background:var(--flag);color:var(--on-flag);border-radius:4px;padding:0 6px;font-size:12px;font-weight:600}
+.tag.out{background:transparent;border:1px solid var(--muted);color:var(--muted)}
+.star{border:0;background:none;font-size:24px;line-height:1;cursor:pointer;color:var(--muted);padding:6px}
+.star[aria-pressed="true"]{color:var(--flag)}
+.empty{margin-top:28px;padding:22px 16px;border:1px dashed var(--line);border-radius:10px;color:var(--muted)}
+.empty strong{color:var(--ink);display:block;margin-bottom:4px}
+.note{font-size:13px;color:var(--muted);margin-top:26px}
+@media (prefers-reduced-motion:no-preference){.chip,.btn{transition:background .15s}}
+</style>
+</head>
+<body>
+<main>
+  <h1>Compos par poste</h1>
+  <p class="sub">Qui joue à quel poste cette journée de Top 14.</p>
+  <p class="updated" id="updated"></p>
+
+  <div class="out" id="outbox" hidden>
+    <strong>Fichier compos.json à mettre sur GitHub</strong>
+    <textarea id="jsonout" readonly aria-label="Contenu du fichier compos.json"></textarea>
+    <div class="row"><button class="btn primary" id="copy" type="button">Copier</button></div>
+    <p class="msg">Sur GitHub : ouvre le fichier compos.json, touche le crayon, efface tout, colle, puis « Commit changes ». La page est à jour une minute plus tard.</p>
+  </div>
+
+  <details class="add" id="add" hidden>
+    <summary>Ajouter une composition</summary>
+    <div class="add-body">
+      <textarea id="txt" placeholder="Colle ici le texte copié depuis Rugbyrama. Exemple :&#10;La composition de Castres : 15. Chabouni ; 14. Ambadiang, ...&#10;Remplaçants : 16. Colonna, ..."></textarea>
+      <input class="field" id="club" type="text" placeholder="Nom du club (seulement si le texte ne le contient pas)">
+      <div class="row">
+        <button class="btn primary" id="go" type="button">Analyser</button>
+        <button class="btn ghost" id="clear" type="button">Tout effacer</button>
+      </div>
+      <p class="msg" id="msg" role="status"></p>
+    </div>
+  </details>
+
+  <div class="loaded" id="loaded" aria-label="Compositions chargées" hidden></div>
+
+  <div class="filters" id="filters" hidden>
+    <input type="search" id="q" placeholder="Chercher un joueur" aria-label="Chercher un joueur">
+    <div class="chips" id="fclubs" role="group" aria-label="Filtrer par club"></div>
+    <div class="chips" id="chips" role="group" aria-label="Filtrer par poste"></div>
+    <div class="toggles">
+      <label><input type="checkbox" id="onlyStart"> Titulaires uniquement</label>
+      <label><input type="checkbox" id="onlySub"> Remplaçants uniquement</label>
+      <label><input type="checkbox" id="onlyFav"> Favoris uniquement</label>
+    </div>
+  </div>
+
+  <div id="results"></div>
+  <p class="note" id="note" hidden>Les remplaçants sont listés par numéro de maillot, sans poste : la feuille de match ne précise pas où ils entrent. Tes favoris et tes filtres sont personnels, enregistrés sur ton téléphone.</p>
+</main>
+
+<script>
+(function(){
+  var POS=[
+    {id:'pil',label:'Piliers'},
+    {id:'tal',label:'Talonneurs'},
+    {id:'2l',label:'Deuxièmes lignes'},
+    {id:'3l',label:'Troisièmes lignes'},
+    {id:'dm',label:'Demis de mêlée'},
+    {id:'ouv',label:'Ouvreurs'},
+    {id:'cen',label:'Centres'},
+    {id:'ail',label:'Ailiers'},
+    {id:'arr',label:'Arrières'}
+  ];
+  var MAP={1:'pil',2:'tal',3:'pil',4:'2l',5:'2l',6:'3l',7:'3l',8:'3l',9:'dm',10:'ouv',11:'ail',12:'cen',13:'cen',14:'ail',15:'arr'};
+  var FKEY='gm-favs-v2';
+  var players=[], favs={}, posFilter='all', clubSel={}, updated=null, journee=null, loadError=false;
+  var isAdmin=/[?&]admin(=|&|$)/.test(location.search);
+
+  function $(id){return document.getElementById(id)}
+  function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  function loadFavs(){try{var b=localStorage.getItem(FKEY); if(b) favs=JSON.parse(b)||{};}catch(e){}}
+  function saveFavs(){try{localStorage.setItem(FKEY,JSON.stringify(favs));}catch(e){}}
+  function hue(s){var h=0;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))%360;return h}
+  function clean(n){return n.replace(/\(\s*cap\.?\s*\)/i,'').replace(/[\s.]+$/,'').trim()}
+
+  // Lecture du texte collé
+  function parseEntries(block){
+    var out=[], re=/(\d{1,2})\s*\.\s*([^;,\n]+)/g, m;
+    while((m=re.exec(block))){
+      var num=parseInt(m[1],10);
+      if(num<1||num>23) continue;
+      var raw=m[2], cap=/\(\s*cap/i.test(raw), name=clean(raw);
+      if(name) out.push({num:num,name:name,cap:cap});
+    }
+    return out;
+  }
+  function parse(text,fallbackClub){
+    var re=/La composition (?:de|du|des|d')\s*([^:\n]+?)\s*:/gi, heads=[], m;
+    while((m=re.exec(text))) heads.push({team:m[1].trim(),start:m.index+m[0].length,hs:m.index});
+    var blocks=[];
+    if(heads.length){
+      heads.forEach(function(h,i){
+        blocks.push({team:h.team,body:text.slice(h.start,i+1<heads.length?heads[i+1].hs:undefined)});
+      });
+    } else if(fallbackClub){
+      blocks.push({team:fallbackClub.trim(),body:text});
+    } else return {error:'Je ne trouve pas le nom du club. Ajoute « La composition de … : » avant la liste, ou remplis le champ « Nom du club ».'};
+    var match=blocks.length===2?blocks[0].team+' – '+blocks[1].team:blocks[0].team;
+    var list=[];
+    blocks.forEach(function(b){
+      parseEntries(b.body).forEach(function(e){
+        list.push({id:b.team+'|'+e.num+'|'+e.name,team:b.team,num:e.num,name:e.name,cap:e.cap,starter:e.num<=15,match:match});
+      });
+    });
+    if(!list.length) return {error:'Aucun joueur reconnu. Vérifie que les joueurs sont écrits sous la forme « 15. Nom ».'};
+    return {list:list,teams:blocks.map(function(b){return b.team})};
+  }
+  function addPlayers(list){
+    var teams={}; list.forEach(function(p){teams[p.team]=1});
+    players=players.filter(function(p){return !teams[p.team]});
+    list.forEach(function(p){players.push(p)});
+    refreshOut();
+  }
+
+  function setMsg(t,err){var m=$('msg');m.textContent=t;m.className='msg'+(err?' err':'')}
+  function teamsList(){
+    var t=[]; players.forEach(function(p){if(t.indexOf(p.team)<0)t.push(p.team)}); return t;
+  }
+  // Fichier compos.json à copier sur GitHub : un joueur par ligne pour des modifications lisibles
+  function buildJson(){
+    return '{"updated":'+JSON.stringify(new Date().toISOString())+(journee?',"journee":'+journee:'')+',"players":[\n'+
+      players.map(function(p){return JSON.stringify(p)}).join(',\n')+'\n]}\n';
+  }
+  function refreshOut(){
+    if(!isAdmin) return;
+    $('outbox').hidden=false;
+    $('jsonout').value=buildJson();
+  }
+
+  function renderUpdated(){
+    var el=$('updated');
+    if(!updated||!players.length){el.textContent='';return}
+    try{
+      var d=new Date(updated);
+      el.textContent=(journee?'Journée '+journee+' : c':'C')+'ompos mises à jour le '+d.toLocaleString('fr-FR',{weekday:'long',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'});
+    }catch(e){el.textContent=''}
+  }
+  function renderLoaded(){
+    var box=$('loaded'); box.innerHTML='';
+    if(!isAdmin||!players.length){box.hidden=true;return}
+    box.hidden=false;
+    teamsList().forEach(function(t){
+      var b=document.createElement('button'); b.type='button';
+      b.setAttribute('aria-label','Retirer '+t);
+      b.innerHTML=esc(t)+'<span aria-hidden="true">×</span>';
+      b.onclick=function(){players=players.filter(function(p){return p.team!==t}); refreshOut(); render();};
+      box.appendChild(b);
+    });
+  }
+  function renderFilters(){
+    var has=players.length>0;
+    $('filters').hidden=!has; $('note').hidden=!has;
+    if(!has) return;
+    var teams=teamsList();
+    Object.keys(clubSel).forEach(function(t){if(teams.indexOf(t)<0) delete clubSel[t]});
+    var cbox=$('fclubs'); cbox.innerHTML='';
+    var all=document.createElement('button'); all.type='button'; all.className='chip'; all.textContent='Tous les clubs';
+    all.setAttribute('aria-pressed',Object.keys(clubSel).length?'false':'true');
+    all.onclick=function(){clubSel={}; renderFilters(); renderResults();};
+    cbox.appendChild(all);
+    teams.forEach(function(t){
+      var c=document.createElement('button'); c.type='button'; c.className='chip'; c.textContent=t;
+      c.setAttribute('aria-pressed',clubSel[t]?'true':'false');
+      c.onclick=function(){ if(clubSel[t]) delete clubSel[t]; else clubSel[t]=1; renderFilters(); renderResults(); };
+      cbox.appendChild(c);
+    });
+    var chips=$('chips'); chips.innerHTML='';
+    [{id:'all',label:'Tous les postes'}].concat(POS).concat([{id:'rem',label:'Remplaçants'}]).forEach(function(p){
+      var c=document.createElement('button'); c.type='button'; c.className='chip'; c.textContent=p.label;
+      c.setAttribute('aria-pressed',posFilter===p.id?'true':'false');
+      c.onclick=function(){posFilter=p.id; renderFilters(); renderResults();};
+      chips.appendChild(c);
+    });
+  }
+  function row(p){
+    var on=!!favs[p.id];
+    return '<li class="p'+(p.starter?'':' sub')+'"><div class="num">'+p.num+'</div><div><div class="name">'+esc(p.name)+'</div>'+
+      '<div class="meta"><span class="dot" style="background:hsl('+hue(p.team)+',55%,48%)"></span>'+esc(p.team)+
+      (p.cap?' <span class="tag">cap.</span>':'')+'</div></div>'+
+      '<button class="star" type="button" data-id="'+esc(p.id)+'" aria-pressed="'+on+'" aria-label="Favori : '+esc(p.name)+'">'+(on?'★':'☆')+'</button></li>';
+  }
+  function renderResults(){
+    var res=$('results');
+    if(!players.length){
+      if(loadError) res.innerHTML='<div class="empty"><strong>Compositions introuvables</strong>Le fichier compos.json n\'a pas pu être chargé. Vérifie qu\'il est au même endroit que cette page.</div>';
+      else res.innerHTML=isAdmin
+        ?'<div class="empty"><strong>Aucune composition pour l\'instant</strong>Colle une composition ci-dessus et touche « Analyser ».</div>'
+        :'<div class="empty"><strong>Pas encore de compositions</strong>Reviens un peu plus tard : les compos de la journée seront publiées ici.</div>';
+      return;
+    }
+    var q=$('q').value.trim().toLowerCase(), hasClub=Object.keys(clubSel).length>0,
+        onlyStart=$('onlyStart').checked, onlySub=$('onlySub').checked, onlyFav=$('onlyFav').checked, html='', total=0;
+    function ok(p){
+      if(hasClub && !clubSel[p.team]) return false;
+      if(onlyFav && !favs[p.id]) return false;
+      if(q && p.name.toLowerCase().indexOf(q)<0) return false;
+      return true;
+    }
+    var showStarters=posFilter!=='rem' && !onlySub;
+    var showSubs=(posFilter==='all'||posFilter==='rem') && !onlyStart;
+    if(showStarters){
+      POS.forEach(function(g){
+        if(posFilter!=='all' && posFilter!==g.id) return;
+        var items=players.filter(function(p){return p.starter && MAP[p.num]===g.id && ok(p)}).sort(function(a,b){
+          if(a.team!==b.team) return a.team<b.team?-1:1;
+          return a.num-b.num;
+        });
+        if(!items.length) return;
+        total+=items.length;
+        html+='<section class="pos"><h2>'+g.label+'<small>'+items.length+' joueur'+(items.length>1?'s':'')+'</small></h2><ul>'+items.map(row).join('')+'</ul></section>';
+      });
+    }
+    if(showSubs){
+      var subs=players.filter(function(p){return !p.starter && ok(p)}).sort(function(a,b){
+        if(a.team!==b.team) return a.team<b.team?-1:1;
+        return a.num-b.num;
+      });
+      if(subs.length){
+        total+=subs.length;
+        html+='<section class="pos rem"><h2>Remplaçants<small>'+subs.length+' joueur'+(subs.length>1?'s':'')+'</small></h2>';
+        var cur=null, open=false;
+        subs.forEach(function(p){
+          if(p.team!==cur){
+            if(open) html+='</ul>';
+            html+='<h3 class="club">'+esc(p.team)+'</h3><ul>'; cur=p.team; open=true;
+          }
+          html+=row(p);
+        });
+        if(open) html+='</ul>';
+        html+='</section>';
+      }
+    }
+    if(!total) html='<div class="empty"><strong>Aucun joueur avec ces filtres</strong>Élargis la recherche ou retire un filtre.</div>';
+    res.innerHTML=html;
+    Array.prototype.forEach.call(res.querySelectorAll('.star'),function(b){
+      b.onclick=function(){
+        var id=b.getAttribute('data-id');
+        if(favs[id]) delete favs[id]; else favs[id]=1;
+        saveFavs(); renderResults();
+      };
+    });
+  }
+  function render(){renderUpdated();renderLoaded();renderFilters();renderResults()}
+
+  // Mode administrateur (adresse de la page suivie de ?admin) : sert à fabriquer le fichier compos.json
+  function initAdmin(){
+    $('add').hidden=false;
+    $('add').open=true;
+    $('go').onclick=function(){
+      var t=$('txt').value.trim();
+      if(!t){setMsg('Colle d\'abord une composition.',true);return}
+      var r=parse(t,$('club').value);
+      if(r.error){setMsg(r.error,true);return}
+      addPlayers(r.list);
+      setMsg(r.list.length+' joueurs ajoutés ('+r.teams.join(' et ')+'). Copie le fichier ci-dessous dans compos.json sur GitHub.');
+      $('txt').value=''; $('club').value='';
+      render();
+    };
+    $('clear').onclick=function(){
+      if(!players.length){setMsg('Rien à effacer.');return}
+      players=[]; refreshOut(); setMsg('Compositions effacées.'); render();
+    };
+    $('copy').onclick=function(){
+      var ta=$('jsonout'), done=function(){setMsg('Copié. Colle-le maintenant dans compos.json sur GitHub.')};
+      ta.focus(); ta.select();
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(ta.value).then(done,function(){try{document.execCommand('copy');done()}catch(e){setMsg('Copie impossible : sélectionne le texte et copie-le à la main.',true)}});
+      } else { try{document.execCommand('copy');done()}catch(e){setMsg('Copie impossible : sélectionne le texte et copie-le à la main.',true)} }
+    };
+    refreshOut();
+  }
+
+  ['q','onlyFav'].forEach(function(id){
+    $(id).addEventListener(id==='q'?'input':'change',renderResults);
+  });
+  $('onlyStart').addEventListener('change',function(){if(this.checked)$('onlySub').checked=false;renderResults()});
+  $('onlySub').addEventListener('change',function(){if(this.checked)$('onlyStart').checked=false;renderResults()});
+
+  loadFavs();
+  fetch('compos.json?v='+Date.now(),{cache:'no-store'})
+    .then(function(r){if(!r.ok) throw new Error('http'); return r.json()})
+    .then(function(d){players=(d&&d.players)||[]; updated=(d&&d.updated)||null; journee=(d&&d.journee)||null;})
+    .catch(function(){loadError=true})
+    .then(function(){ if(isAdmin) initAdmin(); render(); });
+})();
+</script>
+</body>
+</html>
