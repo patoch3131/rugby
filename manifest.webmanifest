@@ -1,0 +1,14 @@
+{
+  "name": "Rugby",
+  "short_name": "Rugby",
+  "description": "Compositions du Top 14 classées par poste pour la Grande Mêlée",
+  "lang": "fr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#EDF1EA",
+  "theme_color": "#2B6A45",
+  "icons": [
+    { "src": "rugby.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
