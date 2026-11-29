@@ -4,6 +4,12 @@ on:
   schedule:
     # Toutes les 2 heures, du jeudi au dimanche (heure UTC)
     - cron: '17 */2 * * 4,5,6,0'
+       # Vendredi : 18h00, 18h30, 19h00
+    - cron: '0 18 * * 5,6'
+    - cron: '30 18 * * 5,6'
+    - cron: '0 19 * * 5,6'
+    # Samedi : 12h00, 16h00, 18h00, 20h00
+    - cron: '0 12,16,20 * * 6'
   workflow_dispatch:   # permet aussi de le lancer à la main depuis l'onglet Actions
 
 permissions:
