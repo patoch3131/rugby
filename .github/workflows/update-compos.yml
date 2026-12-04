@@ -8,6 +8,8 @@ on:
     - cron: '0 18 * * 5,6'
     - cron: '30 18 * * 5,6'
     - cron: '0 19 * * 5,6'
+    - cron: '30 19 * * 5,6'
+    - cron: '0 20 * * 5,6'
     # Samedi : 12h00, 16h00, 18h00, 20h00
     - cron: '0 12,16,20 * * 6'
   workflow_dispatch:   # permet aussi de le lancer à la main depuis l'onglet Actions
