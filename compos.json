@@ -1,4 +1,4 @@
-{"updated":"2026-12-18T18:52:07.559Z","journee":12,"source":"https://www.allrugby.com/news/top-14-2027-j12-compos-3952.html","players":[
+{"updated":"2026-12-19T16:46:54.306Z","journee":12,"source":"https://www.allrugby.com/news/top-14-2027-j12-compos-3952.html","players":[
 {"id":"Lyon|1|Moukoro","team":"Lyon","num":1,"name":"Moukoro","cap":false,"starter":true,"match":"Lyon – Toulon"},
 {"id":"Lyon|2|Marchand","team":"Lyon","num":2,"name":"Marchand","cap":false,"starter":true,"match":"Lyon – Toulon"},
 {"id":"Lyon|3|Aptsiauri","team":"Lyon","num":3,"name":"Aptsiauri","cap":false,"starter":true,"match":"Lyon – Toulon"},
@@ -52,7 +52,7 @@
 {"id":"Bayonne|5|Johnson","team":"Bayonne","num":5,"name":"Johnson","cap":false,"starter":true,"match":"Bayonne – Perpignan"},
 {"id":"Bayonne|6|Fischer","team":"Bayonne","num":6,"name":"Fischer","cap":false,"starter":true,"match":"Bayonne – Perpignan"},
 {"id":"Bayonne|7|Uhila","team":"Bayonne","num":7,"name":"Uhila","cap":false,"starter":true,"match":"Bayonne – Perpignan"},
-{"id":"Bayonne|8|Capilla","team":"Bayonne","num":8,"name":"Capilla","cap":false,"starter":true,"match":"Bayonne – Perpignan"},
+{"id":"Bayonne|8|Habel-Kueffner","team":"Bayonne","num":8,"name":"Habel-Kueffner","cap":false,"starter":true,"match":"Bayonne – Perpignan"},
 {"id":"Bayonne|9|Tilloles","team":"Bayonne","num":9,"name":"Tilloles","cap":false,"starter":true,"match":"Bayonne – Perpignan"},
 {"id":"Bayonne|10|Segonds","team":"Bayonne","num":10,"name":"Segonds","cap":false,"starter":true,"match":"Bayonne – Perpignan"},
 {"id":"Bayonne|11|Tambwe","team":"Bayonne","num":11,"name":"Tambwe","cap":false,"starter":true,"match":"Bayonne – Perpignan"},
@@ -64,7 +64,7 @@
 {"id":"Bayonne|17|Calles","team":"Bayonne","num":17,"name":"Calles","cap":false,"starter":false,"match":"Bayonne – Perpignan"},
 {"id":"Bayonne|18|Alainu'Uese","team":"Bayonne","num":18,"name":"Alainu'Uese","cap":false,"starter":false,"match":"Bayonne – Perpignan"},
 {"id":"Bayonne|19|Héguy","team":"Bayonne","num":19,"name":"Héguy","cap":false,"starter":false,"match":"Bayonne – Perpignan"},
-{"id":"Bayonne|20|Habel-Kueffner","team":"Bayonne","num":20,"name":"Habel-Kueffner","cap":false,"starter":false,"match":"Bayonne – Perpignan"},
+{"id":"Bayonne|20|Dealle Facquez","team":"Bayonne","num":20,"name":"Dealle Facquez","cap":false,"starter":false,"match":"Bayonne – Perpignan"},
 {"id":"Bayonne|21|Coly","team":"Bayonne","num":21,"name":"Coly","cap":false,"starter":false,"match":"Bayonne – Perpignan"},
 {"id":"Bayonne|22|Maqala","team":"Bayonne","num":22,"name":"Maqala","cap":false,"starter":false,"match":"Bayonne – Perpignan"},
 {"id":"Bayonne|23|Tatafu","team":"Bayonne","num":23,"name":"Tatafu","cap":false,"starter":false,"match":"Bayonne – Perpignan"},
@@ -101,7 +101,7 @@
 {"id":"Clermont|8|Sowakula","team":"Clermont","num":8,"name":"Sowakula","cap":false,"starter":true,"match":"Clermont – Montpellier"},
 {"id":"Clermont|9|Jauneau","team":"Clermont","num":9,"name":"Jauneau","cap":false,"starter":true,"match":"Clermont – Montpellier"},
 {"id":"Clermont|10|Bouraux","team":"Clermont","num":10,"name":"Bouraux","cap":false,"starter":true,"match":"Clermont – Montpellier"},
-{"id":"Clermont|11|Nanai-Seturo","team":"Clermont","num":11,"name":"Nanai-Seturo","cap":false,"starter":true,"match":"Clermont – Montpellier"},
+{"id":"Clermont|11|Raka","team":"Clermont","num":11,"name":"Raka","cap":false,"starter":true,"match":"Clermont – Montpellier"},
 {"id":"Clermont|12|Lam","team":"Clermont","num":12,"name":"Lam","cap":false,"starter":true,"match":"Clermont – Montpellier"},
 {"id":"Clermont|13|Loaloa","team":"Clermont","num":13,"name":"Loaloa","cap":false,"starter":true,"match":"Clermont – Montpellier"},
 {"id":"Clermont|14|Frier","team":"Clermont","num":14,"name":"Frier","cap":false,"starter":true,"match":"Clermont – Montpellier"},
