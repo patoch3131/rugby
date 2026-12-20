@@ -1,4 +1,4 @@
-{"updated":"2026-12-19T20:57:24.305Z","journee":12,"source":"https://www.allrugby.com/news/top-14-2027-j12-compos-3952.html","players":[
+{"updated":"2026-12-20T23:29:55.203Z","journee":12,"source":"https://www.allrugby.com/news/top-14-2027-j12-compos-3952.html","players":[
 {"id":"Lyon|1|Moukoro","team":"Lyon","num":1,"name":"Moukoro","cap":false,"starter":true,"match":"Lyon – Toulon"},
 {"id":"Lyon|2|Marchand","team":"Lyon","num":2,"name":"Marchand","cap":false,"starter":true,"match":"Lyon – Toulon"},
 {"id":"Lyon|3|Aptsiauri","team":"Lyon","num":3,"name":"Aptsiauri","cap":false,"starter":true,"match":"Lyon – Toulon"},
@@ -285,9 +285,9 @@
 {"id":"Bordeaux-Bègles|8|Willis","team":"Bordeaux-Bègles","num":8,"name":"Willis","cap":false,"starter":true,"match":"Bordeaux-Bègles – Pau"},
 {"id":"Bordeaux-Bègles|9|Lucu","team":"Bordeaux-Bègles","num":9,"name":"Lucu","cap":false,"starter":true,"match":"Bordeaux-Bègles – Pau"},
 {"id":"Bordeaux-Bègles|10|Reus","team":"Bordeaux-Bègles","num":10,"name":"Reus","cap":false,"starter":true,"match":"Bordeaux-Bègles – Pau"},
-{"id":"Bordeaux-Bègles|11|Penaud","team":"Bordeaux-Bègles","num":11,"name":"Penaud","cap":false,"starter":true,"match":"Bordeaux-Bègles – Pau"},
-{"id":"Bordeaux-Bègles|12|Moefana","team":"Bordeaux-Bègles","num":12,"name":"Moefana","cap":false,"starter":true,"match":"Bordeaux-Bègles – Pau"},
-{"id":"Bordeaux-Bègles|13|Depoortère","team":"Bordeaux-Bègles","num":13,"name":"Depoortère","cap":false,"starter":true,"match":"Bordeaux-Bègles – Pau"},
+{"id":"Bordeaux-Bègles|11|Avogadro","team":"Bordeaux-Bègles","num":11,"name":"Avogadro","cap":false,"starter":true,"match":"Bordeaux-Bègles – Pau"},
+{"id":"Bordeaux-Bègles|12|Depoortère","team":"Bordeaux-Bègles","num":12,"name":"Depoortère","cap":false,"starter":true,"match":"Bordeaux-Bègles – Pau"},
+{"id":"Bordeaux-Bègles|13|Penaud","team":"Bordeaux-Bègles","num":13,"name":"Penaud","cap":false,"starter":true,"match":"Bordeaux-Bègles – Pau"},
 {"id":"Bordeaux-Bègles|14|Uberti","team":"Bordeaux-Bègles","num":14,"name":"Uberti","cap":false,"starter":true,"match":"Bordeaux-Bègles – Pau"},
 {"id":"Bordeaux-Bègles|15|Rayasi","team":"Bordeaux-Bègles","num":15,"name":"Rayasi","cap":false,"starter":true,"match":"Bordeaux-Bègles – Pau"},
 {"id":"Bordeaux-Bègles|16|Sa","team":"Bordeaux-Bègles","num":16,"name":"Sa","cap":false,"starter":false,"match":"Bordeaux-Bègles – Pau"},
