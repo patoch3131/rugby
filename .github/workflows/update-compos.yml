@@ -3,7 +3,7 @@ name: Mise à jour des compos
 on:
   schedule:
     # Toutes les 2 heures, du jeudi au dimanche (heure UTC)
-    - cron: '17 */2 * * 4,5,6,0'
+    - cron: '17 */2 * * 3,4,5,6,0'
        # Vendredi : 18h00, 18h30, 19h00
     - cron: '0 18 * * 5,6'
     - cron: '30 18 * * 5,6'
